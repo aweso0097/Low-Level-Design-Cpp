@@ -15,7 +15,7 @@ Detailed theory notes and takeaways for every topic are maintained in [notes.md]
 - **SOLID Principles**
   - [x] `05_solid_srp.cpp` — Single Responsibility Principle
   - [x] `06_solid_ocp.cpp` — Open/Closed Principle
-  - [ ] `07_solid_lsp.cpp` — Liskov Substitution Principle
+  - [x] `07_solid_lsp.cpp` — Liskov Substitution Principle
   - [ ] `08_solid_isp.cpp` — Interface Segregation Principle
   - [ ] `09_solid_dip.cpp` — Dependency Inversion Principle
 

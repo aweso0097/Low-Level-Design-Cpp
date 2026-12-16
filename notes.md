@@ -13,7 +13,7 @@
 ### SOLID Principles
 - [x] **05. Single Responsibility Principle (SRP)** (`05_solid_srp.cpp`)
 - [x] **06. Open/Closed Principle (OCP)** (`06_solid_ocp.cpp`)
-- [ ] **07. Liskov Substitution Principle (LSP)** (`07_solid_lsp.cpp`)
+- [x] **07. Liskov Substitution Principle (LSP)** (`07_solid_lsp.cpp`)
 - [ ] **08. Interface Segregation Principle (ISP)** (`08_solid_isp.cpp`)
 - [ ] **09. Dependency Inversion Principle (DIP)** (`09_solid_dip.cpp`)
 
@@ -137,3 +137,15 @@
   - Parameter is a **pointer** (`IDiscount*`) → pass `&r1`.
   - Parameter is a **reference** (`const IDiscount&`) → pass `r1` directly (never repeat the type at the call site).
   - Overriding a `const` virtual method uses `const override` at the end.
+
+
+---
+
+## Topic 07: Liskov Substitution Principle (LSP)
+
+- **Definition:** *Anywhere code expects a **Base** class, you must be able to substitute **any Derived (child)** class without breaking behavior or causing unexpected errors.*
+- **How to Spot an LSP Violation:** If a child class has to throw an exception (`"Not supported!"`), crash, or leave an inherited method empty/broken, the inheritance hierarchy violates LSP.
+- **Classic Examples:**
+  - **Bad:** `Bird` has `fly()`, and `Penguin : public Bird` throws an error inside `fly()`.
+  - **Good:** `Bird` (`eat()`) → `FlyingBird : public Bird` (`fly()`). `Sparrow : public FlyingBird`, `Penguin : public Bird`. Now `makeBirdFly(FlyingBird& b)` catches invalid substitutions at **compile time**!
+  - **Interview Classic:** `BankAccount` (`deposit()`, `withdraw()`) broken by `FixedDepositAccount` → split into `Account` (`deposit()`) and `WithdrawableAccount : public Account` (`withdraw()`).
