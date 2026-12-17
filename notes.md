@@ -14,7 +14,7 @@
 - [x] **05. Single Responsibility Principle (SRP)** (`05_solid_srp.cpp`)
 - [x] **06. Open/Closed Principle (OCP)** (`06_solid_ocp.cpp`)
 - [x] **07. Liskov Substitution Principle (LSP)** (`07_solid_lsp.cpp`)
-- [ ] **08. Interface Segregation Principle (ISP)** (`08_solid_isp.cpp`)
+- [x] **08. Interface Segregation Principle (ISP)** (`08_solid_isp.cpp`)
 - [ ] **09. Dependency Inversion Principle (DIP)** (`09_solid_dip.cpp`)
 
 ---
@@ -149,3 +149,16 @@
   - **Bad:** `Bird` has `fly()`, and `Penguin : public Bird` throws an error inside `fly()`.
   - **Good:** `Bird` (`eat()`) → `FlyingBird : public Bird` (`fly()`). `Sparrow : public FlyingBird`, `Penguin : public Bird`. Now `makeBirdFly(FlyingBird& b)` catches invalid substitutions at **compile time**!
   - **Interview Classic:** `BankAccount` (`deposit()`, `withdraw()`) broken by `FixedDepositAccount` → split into `Account` (`deposit()`) and `WithdrawableAccount : public Account` (`withdraw()`).
+
+
+---
+
+## Topic 08: Interface Segregation Principle (ISP)
+
+- **Definition:** *No class should be forced to implement methods it does **not** use.*
+- **Plain English:** Many small, focused interfaces are better than one giant ("fat") interface.
+- **How ISP & LSP Connect:** Fat interfaces often *cause* LSP violations because classes are forced to write dummy or error-throwing methods for unsupported features.
+- **Bad vs. Good Example:**
+  - **Bad:** One fat `IMachine` (`print()`, `scan()`, `fax()`) forces `SimplePrinter` to implement `scan()` and `fax()` with errors.
+  - **Good:** Split into `IPrinter`, `IScanner`, `IFax`. `SimplePrinter` inherits only `IPrinter`; `AllInOnePrinter` inherits all three (`class AllInOnePrinter : public IPrinter, public IScanner, public IFax`).
+- **C++ Note:** Multiple inheritance of **pure interfaces** (no data members) is completely safe, clean, and standard in C++ LLD.
