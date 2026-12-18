@@ -17,7 +17,7 @@ Detailed theory notes and takeaways for every topic are maintained in [notes.md]
   - [x] `06_solid_ocp.cpp` — Open/Closed Principle
   - [x] `07_solid_lsp.cpp` — Liskov Substitution Principle
   - [x] `08_solid_isp.cpp` — Interface Segregation Principle
-  - [ ] `09_solid_dip.cpp` — Dependency Inversion Principle
+  - [x] `09_solid_dip.cpp` — Dependency Inversion Principle
 
 ### Phase 2: Core Design Patterns
 - [ ] `10_pattern_strategy.cpp` — Strategy Pattern

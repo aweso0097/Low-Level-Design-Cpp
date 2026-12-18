@@ -15,7 +15,7 @@
 - [x] **06. Open/Closed Principle (OCP)** (`06_solid_ocp.cpp`)
 - [x] **07. Liskov Substitution Principle (LSP)** (`07_solid_lsp.cpp`)
 - [x] **08. Interface Segregation Principle (ISP)** (`08_solid_isp.cpp`)
-- [ ] **09. Dependency Inversion Principle (DIP)** (`09_solid_dip.cpp`)
+- [x] **09. Dependency Inversion Principle (DIP)** (`09_solid_dip.cpp`)
 
 ---
 
@@ -162,3 +162,19 @@
   - **Bad:** One fat `IMachine` (`print()`, `scan()`, `fax()`) forces `SimplePrinter` to implement `scan()` and `fax()` with errors.
   - **Good:** Split into `IPrinter`, `IScanner`, `IFax`. `SimplePrinter` inherits only `IPrinter`; `AllInOnePrinter` inherits all three (`class AllInOnePrinter : public IPrinter, public IScanner, public IFax`).
 - **C++ Note:** Multiple inheritance of **pure interfaces** (no data members) is completely safe, clean, and standard in C++ LLD.
+
+
+---
+
+## Topic 09: Dependency Inversion Principle (DIP)
+
+- **Definition:** *High-level modules (business logic) should **not** depend directly on low-level concrete classes (implementation details). **Both** should depend on an **interface (abstraction)**.*
+- **Why "Inversion"?** Instead of `OrderService --> MySQLDatabase`, both point to `IDatabase`: `OrderService --> IDatabase <-- MySQLDatabase`.
+- **Dependency Injection (DI):** Passing the `IDatabase` dependency into `OrderService`'s constructor (`OrderService(unique_ptr<IDatabase> database)`) instead of creating `MySQLDatabase` inside `OrderService`. Makes swapping implementations or plugging in a `FakeDatabase` for unit tests effortless.
+
+### Quick SOLID Cheat Sheet (Phase 1 Summary)
+- **S (SRP):** One class = one responsibility / one reason to change.
+- **O (OCP):** Open for extension (new classes), closed for modification (don't edit tested `if/else` chains).
+- **L (LSP):** Any child class must safely substitute for its parent without throwing errors or breaking behavior.
+- **I (ISP):** Prefer many small, focused interfaces over one fat interface.
+- **D (DIP):** High-level logic and low-level details both depend on interfaces (wired via Dependency Injection).
