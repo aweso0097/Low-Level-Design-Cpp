@@ -20,7 +20,7 @@ Detailed theory notes and takeaways for every topic are maintained in [notes.md]
   - [x] `09_solid_dip.cpp` — Dependency Inversion Principle
 
 ### Phase 2: Core Design Patterns
-- [ ] `10_pattern_strategy.cpp` — Strategy Pattern
+- [x] `10_pattern_strategy.cpp` — Strategy Pattern
 - [ ] `11_pattern_factory.cpp` — Factory Pattern
 - [ ] `12_pattern_singleton.cpp` — Singleton Pattern
 - [ ] `13_pattern_observer.cpp` — Observer Pattern

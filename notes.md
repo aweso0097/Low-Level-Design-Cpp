@@ -20,7 +20,7 @@
 ---
 
 ## Phase 2: Core Design Patterns
-- [ ] **10. Strategy Pattern** (`10_pattern_strategy.cpp`)
+- [x] **10. Strategy Pattern** (`10_pattern_strategy.cpp`)
 - [ ] **11. Factory Pattern** (`11_pattern_factory.cpp`)
 - [ ] **12. Singleton Pattern** (`12_pattern_singleton.cpp`)
 - [ ] **13. Observer Pattern** (`13_pattern_observer.cpp`)
@@ -178,3 +178,16 @@
 - **L (LSP):** Any child class must safely substitute for its parent without throwing errors or breaking behavior.
 - **I (ISP):** Prefer many small, focused interfaces over one fat interface.
 - **D (DIP):** High-level logic and low-level details both depend on interfaces (wired via Dependency Injection).
+
+
+---
+
+## Topic 10: Strategy Pattern
+
+- **Intent:** Define a family of interchangeable **algorithms (behaviors)**, put each in its own class behind one **interface**, and let a **Context** class swap between them at runtime.
+- **The 3 Roles:**
+  1. **Strategy Interface** (`IBillingStrategy`) — declares the algorithm contract (`virtual double calculateBill(int hours) const = 0;`).
+  2. **Concrete Strategies** (`HourlyStrategy`, `WeeklyStrategy`, `VIPStrategy`) — each implements one algorithm.
+  3. **Context** (`BillingService`) — composes `unique_ptr<IBillingStrategy>`, lets callers swap it via `setStrategy(...)`, and delegates work to `strategy->calculateBill(...)`.
+- **When to Use in Interviews:** Whenever a system has multiple ways to perform the same action that may grow or switch at runtime (e.g., Parking Lot pricing, Splitwise split types, Google Maps routing, Payment methods).
+- **SOLID Synergy:** Directly applies **OCP** (add new strategies without editing `BillingService`) + **DIP** (`BillingService` depends only on `IBillingStrategy`).
