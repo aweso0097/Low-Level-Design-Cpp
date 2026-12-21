@@ -21,7 +21,7 @@ Detailed theory notes and takeaways for every topic are maintained in [notes.md]
 
 ### Phase 2: Core Design Patterns
 - [x] `10_pattern_strategy.cpp` — Strategy Pattern
-- [ ] `11_pattern_factory.cpp` — Factory Pattern
+- [x] `11_pattern_factory.cpp` — Factory Pattern
 - [ ] `12_pattern_singleton.cpp` — Singleton Pattern
 - [ ] `13_pattern_observer.cpp` — Observer Pattern
 - [ ] `14_pattern_decorator.cpp` — Decorator Pattern

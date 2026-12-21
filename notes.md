@@ -21,7 +21,7 @@
 
 ## Phase 2: Core Design Patterns
 - [x] **10. Strategy Pattern** (`10_pattern_strategy.cpp`)
-- [ ] **11. Factory Pattern** (`11_pattern_factory.cpp`)
+- [x] **11. Factory Pattern** (`11_pattern_factory.cpp`)
 - [ ] **12. Singleton Pattern** (`12_pattern_singleton.cpp`)
 - [ ] **13. Observer Pattern** (`13_pattern_observer.cpp`)
 - [ ] **14. Decorator Pattern** (`14_pattern_decorator.cpp`)
@@ -191,3 +191,18 @@
   3. **Context** (`BillingService`) — composes `unique_ptr<IBillingStrategy>`, lets callers swap it via `setStrategy(...)`, and delegates work to `strategy->calculateBill(...)`.
 - **When to Use in Interviews:** Whenever a system has multiple ways to perform the same action that may grow or switch at runtime (e.g., Parking Lot pricing, Splitwise split types, Google Maps routing, Payment methods).
 - **SOLID Synergy:** Directly applies **OCP** (add new strategies without editing `BillingService`) + **DIP** (`BillingService` depends only on `IBillingStrategy`).
+
+
+---
+
+## Topic 11: Factory Pattern
+
+- **Intent:** Centralize object creation inside one dedicated **Factory** class/method that returns a **base interface pointer** (`unique_ptr<INotification>`), hiding concrete class instantiation from callers.
+- **Why It Matters:**
+  - Eliminates duplicated `if / else if` creation blocks scattered across services.
+  - Adding a new concrete type (e.g., `WhatsAppNotification`) only touches the new class and the Factory.
+- **Key C++ Mechanics Used:**
+  - **`static` method:** Belongs to the class itself (`NotificationFactory::create("Email")`), so you don't need to instantiate the factory.
+  - **`auto`:** Automatically deduces the return type (`unique_ptr<INotification>`).
+  - **Always check `if (ptr != nullptr)`** before calling methods on a factory-returned pointer (calling a method on `nullptr` crashes at runtime!).
+- **Interview Pro Tip:** Prefer `enum class NotificationType { EMAIL, SMS, PUSH };` over raw strings so typos like `"EMail"` become compile-time errors instead of silent `nullptr` bugs.
