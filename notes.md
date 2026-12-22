@@ -22,7 +22,7 @@
 ## Phase 2: Core Design Patterns
 - [x] **10. Strategy Pattern** (`10_pattern_strategy.cpp`)
 - [x] **11. Factory Pattern** (`11_pattern_factory.cpp`)
-- [ ] **12. Singleton Pattern** (`12_pattern_singleton.cpp`)
+- [x] **12. Singleton Pattern** (`12_pattern_singleton.cpp`)
 - [ ] **13. Observer Pattern** (`13_pattern_observer.cpp`)
 - [ ] **14. Decorator Pattern** (`14_pattern_decorator.cpp`)
 
@@ -206,3 +206,28 @@
   - **`auto`:** Automatically deduces the return type (`unique_ptr<INotification>`).
   - **Always check `if (ptr != nullptr)`** before calling methods on a factory-returned pointer (calling a method on `nullptr` crashes at runtime!).
 - **Interview Pro Tip:** Prefer `enum class NotificationType { EMAIL, SMS, PUSH };` over raw strings so typos like `"EMail"` become compile-time errors instead of silent `nullptr` bugs.
+
+
+---
+
+## Topic 12: Singleton Pattern
+
+- **Intent:** Guarantee that a class has **only one instance** across the entire application and provide **one global access point** (`ClassName::getInstance()`).
+- **The 3 Essential Ingredients (Meyers' Singleton in Modern C++):**
+  1. **`private` Constructor:** Blocks external code from creating objects directly (`Logger l1;` → compile error).
+  2. **Delete Copy Operations (`= delete`):** Ban the compiler-generated copy constructor and copy assignment operator so forgetting `&` (`Logger l2 = Logger::getInstance();`) fails at compile time instead of cloning a second instance:
+     ```cpp
+     Logger(const Logger&) = delete;
+     Logger& operator=(const Logger&) = delete;
+     ```
+  3. **`static` Accessor with Local `static` Instance:**
+     ```cpp
+     static Logger& getInstance() {
+         static Logger instance; // Lazy, thread-safe since C++11, auto-destroyed
+         return instance;
+     }
+     ```
+- **Why Meyers' Singleton Is Preferred in C++17/20:** Lazy-initialized on first call, automatically **thread-safe** since C++11, and needs no manual `new`/`delete`.
+- **When to Use (and Interview Warning):**
+  - Good fit for truly unique app-wide resources: **Logger**, **AppConfig**, **DB/Thread Connection Pool**.
+  - **Downside:** Introduces hidden global state and hurts unit testability (tightly couples callers instead of using Dependency Injection). Use sparingly!
